@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNE Master Lab: Comprehensive Handbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-main': '#0B1120',
+                        'bg-card': '#111827',
+                        'bg-code': '#1a202c',
+                        'accent-blue': '#3b82f6',
+                        'accent-green': '#10b981',
+                        'accent-yellow': '#f59e0b',
+                        'accent-red': '#ef4444',
+                        'accent-purple': '#8b5cf6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        pre, code { font-family: 'JetBrains Mono', 'monospace'; }
+        .toggle-content { display: none; }
+        .toggle-input:checked + .toggle-label + .toggle-content { display: block; }
+        .toggle-input:checked + .toggle-label .icon-closed { display: none; }
+        .toggle-input:checked + .toggle-label .icon-open { display: inline; }
+        .toggle-input:not(:checked) + .toggle-label .icon-open { display: none; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
+        /* Progress Bar */
+        .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: #1a202c; z-index: 100; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6); width: 0%; transition: width 0.2s; }
+    </style>
+</head>
+<body class="bg-bg-main text-gray-300">
+
+    <!-- Progress Bar -->
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <!-- Navigation -->
+    <nav class="bg-bg-card/90 backdrop-blur-md border-b border-gray-700 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <svg class="w-6 h-6 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span class="font-bold text-white text-lg">PNE Master Lab with Engr. Ahmad Nawaz</span>
+            </div>
+            <div class="hidden md:flex gap-4 text-xs font-mono uppercase tracking-wider">
+                <a href="#setup" class="hover:text-white transition-colors">Environment</a>
+                <a href="#beginner" class="hover:text-accent-green transition-colors">Beginner</a>
+                <a href="#intermediate" class="hover:text-accent-yellow transition-colors">Intermediate</a>
+                <a href="#advanced" class="hover:text-accent-red transition-colors">Advanced</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 py-10">
+
+        <!-- Header -->
+        <header class="mb-12 text-center border-b border-gray-700 pb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-blue/30 bg-accent-blue/10 text-accent-blue text-xs font-mono mb-4">
+                SECURITY ARCHITECTURE SERIES
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-white mt-2 mb-3">Protection Needs Elicitation</h1>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto">A Complete Hands-On Lab Guide: From Requirements to Secure Implementation across Web, Cloud, and Embedded Systems.</p>
+            
+            <div class="mt-8 flex justify-center gap-4 flex-wrap text-xs">
+                <span class="px-3 py-1 bg-accent-green/10 border border-accent-green/30 rounded-full text-accent-green">Level 1: Asset Discovery</span>
+                <span class="px-3 py-1 bg-accent-yellow/10 border border-accent-yellow/30 rounded-full text-accent-yellow">Level 2: Threat Modeling</span>
+                <span class="px-3 py-1 bg-accent-red/10 border border-accent-red/30 rounded-full text-accent-red">Level 3: Code & Firmware</span>
+            </div>
+        </header>
+
+        <!-- Scenario Overview -->
+        <section class="mb-10 bg-bg-card p-6 rounded-lg border border-gray-700 shadow-lg">
+            <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
+                <svg class="w-5 h-5 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                Capstone Scenario: "SmartLogistics"
+            </h2>
+            <p class="text-sm text-gray-400 mb-4">You are the Security Architect for <strong>SmartLogistics</strong>, a new supply chain system. Your task is to elicit protection needs for three key components:</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-center">
+                <div class="bg-gray-800/50 p-3 rounded border-l-2 border-accent-blue">
+                    <strong class="block text-white">Web Portal</strong>
+                    <span class="text-gray-500">Customer Orders & Admin</span>
+                </div>
+                <div class="bg-gray-800/50 p-3 rounded border-l-2 border-accent-yellow">
+                    <strong class="block text-white">Cloud Backend</strong>
+                    <span class="text-gray-500">AWS Infrastructure (IaC)</span>
+                </div>
+                <div class="bg-gray-800/50 p-3 rounded border-l-2 border-accent-red">
+                    <strong class="block text-white">IoT Gateway</strong>
+                    <span class="text-gray-500">Warehouse Scanner Firmware</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             PART 0: ENVIRONMENT SETUP
+        ======================================================= -->
+        <section id="setup" class="mb-12">
+            <div class="flex items-center gap-3 mb-6 border-b border-gray-600 pb-3">
+                <div class="bg-gray-600 text-white font-bold rounded-full w-8 h-8 flex items-center justify-center text-sm">0</div>
+                <h2 class="text-2xl font-bold text-white">Part 0: Comprehensive Environment Setup</h2>
+            </div>
+
+            <p class="text-sm text-gray-400 mb-6">This lab requires a simulated attack/defense environment. We will set up Docker for web targets, Python tools for cloud validation, and binwalk for firmware analysis.</p>
+
+            <!-- Prerequisites -->
+            <div class="p-4 bg-gray-800/30 rounded-lg border border-gray-700 mb-6">
+                <h3 class="font-semibold text-white mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                    Prerequisites
+                </h3>
+                <ul class="text-sm space-y-2">
+                    <li class="flex items-start gap-2"><span class="text-accent-blue font-bold mt-1">1.</span> <div><strong>OS:</strong> Ubuntu 22.04 LTS (Recommended), Kali Linux, or Windows with WSL2.</div></li>
+                    <li class="flex items-start gap-2"><span class="text-accent-blue font-bold mt-1">2.</span> <div><strong>Hardware:</strong> 8GB+ RAM, 20GB Disk Space.</div></li>
+                    <li class="flex items-start gap-2"><span class="text-accent-blue font-bold mt-1">3.</span> <div><strong>Access:</strong> Root/Sudo privileges.</div></li>
+                </ul>
+            </div>
+
+            <!-- Step 0.1 -->
+            <div class="bg-bg-card p-5 rounded-lg border border-gray-700 mb-6 shadow-sm">
+                <h3 class="font-semibold text-white mb-2">Step 0.1: Containerization Engine (Docker)</h3>
+                <p class="text-xs text-gray-400 mb-3">Docker is used to simulate vulnerable web applications and cloud services locally.</p>
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto">
+                    <pre class="text-green-400"><code># Update System
+sudo apt update && sudo apt upgrade -y
+
+# Install Docker using the convenience script
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+
+# Add your user to the docker group (Log out and back in after this step!)
+sudo usermod -aG docker $USER
+
+# Verify Installation
+docker run hello-world</code></pre>
+                </div>
+                <p class="text-xs text-gray-500 mt-2 italic">Troubleshooting: If permission denied, ensure you logged out and back in after the usermod command.</p>
+            </div>
+
+            <!-- Step 0.2 -->
+            <div class="bg-bg-card p-5 rounded-lg border border-gray-700 mb-6 shadow-sm">
+                <h3 class="font-semibold text-white mb-2">Step 0.2: Security Analysis Toolkit</h3>
+                <p class="text-xs text-gray-400 mb-3">Installing Python static analysis tools, firmware extraction utilities, and container scanners.</p>
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto">
+                    <pre class="text-green-400"><code># Install Python3 Pip
+sudo apt install python3-pip -y
+
+# Install Cloud & Code Analysis Tools
+pip3 install checkov bandit semgrep
+
+# Install Firmware Analysis Tools
+sudo apt install -y binwalk qemu-user-static
+
+# Install Container Scanning Tool (Trivy)
+sudo apt-get install wget apt-transport-https gnupg lsb-release
+wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | sudo apt-key add -
+echo deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main | sudo tee -a /etc/apt/sources.list.d/trivy.list
+sudo apt update && sudo apt install trivy
+
+# Install Common Utils
+sudo apt install -y git curl wget tree</code></pre>
+                </div>
+            </div>
+
+            <!-- Step 0.3 -->
+            <div class="bg-bg-card p-5 rounded-lg border border-gray-700 mb-6 shadow-sm">
+                <h3 class="font-semibold text-white mb-2">Step 0.3: Deploying the Lab Targets</h3>
+                <p class="text-xs text-gray-400 mb-3">We will deploy the specific targets for this lab: A vulnerable Web App, a Vulnerable IaC script, and a Firmware binary.</p>
+                
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto mb-4">
+                    <pre class="text-green-400"><code># Create Lab Directory
+mkdir -p ~/pne-lab && cd ~/pne-lab
+
+# 1. WEB TARGET: Run OWASP Juice Shop (E-commerce simulation)
+docker run -d --rm -p 3000:3000 --name juice-shop bkimminich/juice-shop
+
+# 2. CLOUD TARGET: Create Vulnerable Terraform File
+cat > main.tf <<EOF
+resource "aws_s3_bucket" "data_store" {
+  bucket = "smartlogistics-logs"
+  # Missing: encryption, versioning, public access block
+}
+
+resource "aws_security_group" "allow_all" {
+  name        = "allow_all_traffic"
+  description = "Allow all inbound traffic"
+  ingress {
+    from_port   = 0
+    to_port     = 65535
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"] # Vulnerable: Open to the world
+  }
+}
+EOF
+
+# 3. IoT TARGET: Create Dummy Firmware
+echo "SmartLogistics Firmware v1.0" > firmware.bin
+echo "ADMIN_API_KEY=X7z9-SECRET-KEY-123" >> firmware.bin
+echo "Binary Data [Non-Printable]" >> firmware.bin
+
+# 4. CODE TARGET: Create Vulnerable Python App
+cat > app.py <<EOF
+from flask import Flask, request
+import pickle
+
+app = Flask(__name__)
+
+@app.route('/deserialize', methods=['POST'])
+def deserialize_data():
+    data = request.data
+    # Vulnerable: Insecure Deserialization
+    return pickle.loads(data)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+EOF</code></pre>
+                </div>
+
+                <div class="bg-accent-green/10 border-l-4 border-accent-green p-3 text-xs">
+                    <strong>Checkpoint 0:</strong> Open your browser to <code>http://localhost:3000</code>. You should see the Juice Shop application. Verify files exist using <code>ls -l</code>.
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             PART 1: BEGINNER - WEB APPLICATION PNE
+        ======================================================= -->
+        <section id="beginner" class="mb-12">
+            <div class="flex items-center gap-3 mb-6 border-b border-accent-green pb-3">
+                <div class="bg-accent-green text-white font-bold rounded-full w-8 h-8 flex items-center justify-center text-sm">1</div>
+                <h2 class="text-2xl font-bold text-white">Beginner Phase: Web Application PNE</h2>
+            </div>
+
+            <p class="text-gray-400 mb-6 text-sm"><strong>Focus:</strong> Asset Identification, Trust Boundaries, Privacy Impact, and Basic DFDs.</p>
+
+            <!-- Lab 1.1 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 1.1: Asset Discovery & Data Classification</h3>
+                    <span class="text-xs font-mono bg-accent-green/20 text-accent-green px-2 py-1 rounded">Web - Discovery</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Objective:</strong> Analyze the deployed "SmartLogistics Portal" (Juice Shop) to identify critical data assets and classify them based on sensitivity.</p>
+                
+                <div class="bg-gray-800/50 p-4 rounded border border-gray-600 text-xs mb-4">
+                    <p class="text-white font-semibold mb-2">Instructions:</p>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-300">
+                        <li>Open <code>http://localhost:3000</code>.</li>
+                        <li>Navigate to <strong>Login</strong>, <strong>Search</strong>, <strong>Basket</strong>, and <strong>Privacy Policy</strong> pages.</li>
+                        <li>Identify what data is being entered (Inputs) and displayed (Outputs).</li>
+                        <li>Create a file <code>assets.txt</code> and categorize findings by Confidentiality (Public, Internal, Confidential, Restricted).</li>
+                    </ol>
+                </div>
+
+                <div class="mt-4">
+                    <input type="checkbox" id="sol1" class="toggle-input hidden">
+                    <label for="sol1" class="toggle-label cursor-pointer text-sm text-accent-blue hover:underline font-semibold flex items-center gap-1">
+                        <span class="icon-closed">[+] Show Solution</span>
+                        <span class="icon-open">[-] Hide Solution</span>
+                    </label>
+                    <div class="toggle-content mt-3 bg-bg-code p-4 rounded border border-gray-600 text-xs font-mono text-gray-300">
+                        <pre>
+# assets.txt
+[DATA ASSETS - CLASSIFIED]
+1. User Credentials (Email, Password) - RESTRICTED
+2. User Profile (Address, Order History) - CONFIDENTIAL
+3. Product Inventory & Prices - PUBLIC (Read) / INTERNAL (Write)
+4. Basket Contents - CONFIDENTIAL
+5. Privacy Policy & T&C - PUBLIC
+
+[SOFTWARE ASSETS]
+- Node.js Application Server
+- SQLite Database File
+- Angular Frontend Scripts
+                        </pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 1.2 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 1.2: Modeling the Trust Boundary</h3>
+                    <span class="text-xs font-mono bg-accent-green/20 text-accent-green px-2 py-1 rounded">Web - DFD</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Objective:</strong> Visualize how data flows from the User (Untrusted) to the Server (Trusted) and identify where validation is required.</p>
+                
+                <div class="bg-gray-800/50 p-4 rounded border border-gray-600 text-xs mb-4">
+                    <p class="text-white font-semibold mb-2">Simulation Task:</p>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-300">
+                        <li>Open <a href="https://app.diagrams.net" target="_blank" class="text-accent-blue underline">Draw.io</a>.</li>
+                        <li>Drag an <strong>Actor</strong> (User).</li>
+                        <li>Drag a <strong>Process</strong> circle labeled "Login API".</li>
+                        <li>Drag a <strong>Data Store</strong> cylinder labeled "User DB".</li>
+                        <li>Draw a dotted line <strong>Trust Boundary</strong> separating the User from the API/DB.</li>
+                        <li>Mark the intersection points as "Validation Gates".</li>
+                    </ol>
+                </div>
+
+                <div class="bg-accent-yellow/10 border-l-4 border-accent-yellow p-3 text-xs">
+                    <strong>Scenario:</strong> A developer suggests moving the login logic to the frontend (Angular) to save server load.
+                    <br><br>
+                    <strong>Question:</strong> Does this cross the Trust Boundary? What is the risk?
+                    <br><br>
+                    <strong>Answer:</strong> Yes. Frontend logic is fully controlled by the user. Authentication logic must happen strictly inside the trusted boundary (Server-side).
+                </div>
+            </div>
+
+            <!-- Lab 1.3 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 1.3: Privacy Impact Assessment (PIA) Simulation</h3>
+                    <span class="text-xs font-mono bg-accent-green/20 text-accent-green px-2 py-1 rounded">Web - Privacy</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Case Study:</strong> Marketing wants to add a "Share my purchase on social media" button. This feature requires accessing the user's purchase history and connecting to external APIs.</p>
+                
+                <div class="bg-gray-800/50 p-4 rounded border border-gray-600 text-xs mb-4">
+                    <p class="text-white font-semibold mb-2">Task:</p>
+                    <p class="text-gray-300 mb-2">Draft a mini-PIA identifying:</p>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-300">
+                        <li><strong>Data Minimization:</strong> What is the minimum data needed? (Product Name vs. Price vs. Payment Method).</li>
+                        <li><strong>Consent:</strong> How is user consent obtained and stored?</li>
+                        <li><strong>3rd Party Risk:</strong> Does sending data to Facebook/Twitter introduce a new trust boundary?</li>
+                    </ol>
+                </div>
+
+                <div class="bg-accent-green/10 border-l-4 border-accent-green p-3 text-xs">
+                    <strong>Protection Need Generated:</strong> "System must implement a specific 'Opt-In' consent toggle before sharing any PII with 3rd party social networks. Payment details must never be shared."
+                </div>
+            </div>
+
+            <!-- Lab 1.4 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 1.4: Regulatory Mapping (GDPR/PCI-DSS)</h3>
+                    <span class="text-xs font-mono bg-accent-green/20 text-accent-green px-2 py-1 rounded">Web - Compliance</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Scenario:</strong> The Juice Shop accepts credit cards and ships to the EU.</p>
+                
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto mb-4">
+                    <pre class="text-gray-300"><code># Review the 'Privacy & Security' menu in Juice Shop.
+# Identify which compliance requirements map to features.</code></pre>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-4">
+                    <div class="bg-gray-800/50 p-3 rounded border border-accent-blue/50">
+                        <strong class="text-accent-blue">GDPR Requirement</strong>
+                        <p class="text-gray-300 mt-1">"Right to be forgotten" (Art. 17).</p>
+                        <p class="text-accent-green mt-2 border-t border-gray-700 pt-2"><strong>Protection Need:</strong> Implement 'Delete Account' functionality that wipes user PII from SQLite DB.</p>
+                    </div>
+                    <div class="bg-gray-800/50 p-3 rounded border border-accent-blue/50">
+                        <strong class="text-accent-blue">PCI-DSS Requirement</strong>
+                        <p class="text-gray-300 mt-1">"Protect stored cardholder data" (Req 3).</p>
+                        <p class="text-accent-green mt-2 border-t border-gray-700 pt-2"><strong>Protection Need:</strong> Never store CVV codes. PANs must be truncated or hashed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 1.5 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 1.5: Attack Surface Analysis via Spidering</h3>
+                    <span class="text-xs font-mono bg-accent-green/20 text-accent-green px-2 py-1 rounded">Web - Recon</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Objective:</strong> Map the technical attack surface by discovering hidden endpoints.</p>
+                
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto mb-4">
+                    <pre class="text-green-400"><code># Use a simple directory brute force or browser inspector
+# 1. Open Browser Developer Tools (F12) -> Sources / Network
+# 2. Look for .js files (main.js, vendor.js)
+# 3. Search for hidden paths in the JS files (grep for "api" or "path")</code></pre>
+                </div>
+                <p class="text-xs text-gray-300 mb-4"><strong>Outcome:</strong> You may find endpoints like <code>/ftp</code>, <code>/rest/admin</code>, or <code>/api/recycles</code>. These represent unintended attack surfaces.</p>
+                
+                <div class="bg-accent-red/10 border-l-4 border-accent-red p-3 text-xs">
+                    <strong>Protection Need:</strong> "Access to administrative APIs must be restricted by role-based access control (RBAC) and not rely on 'Security by Obscurity' (hidden links)."
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             PART 2: INTERMEDIATE - CLOUD INFRASTRUCTURE PNE
+        ======================================================= -->
+        <section id="intermediate" class="mb-12">
+            <div class="flex items-center gap-3 mb-6 border-b border-accent-yellow pb-3">
+                <div class="bg-accent-yellow text-white font-bold rounded-full w-8 h-8 flex items-center justify-center text-sm">2</div>
+                <h2 class="text-2xl font-bold text-white">Intermediate Phase: Cloud Infrastructure PNE</h2>
+            </div>
+
+            <p class="text-gray-400 mb-6 text-sm"><strong>Focus:</strong> Infrastructure as Code (IaC) Analysis, STRIDE, IAM, and Automated Validation.</p>
+
+            <!-- Lab 2.1 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 2.1: Threat Modeling IaC (STRIDE)</h3>
+                    <span class="text-xs font-mono bg-accent-yellow/20 text-accent-yellow px-2 py-1 rounded">Cloud - Threats</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Objective:</strong> Analyze the <code>main.tf</code> created in Setup. Apply STRIDE to identify cloud-specific risks.</p>
+                
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto mb-4">
+                    <pre class="text-gray-300"><code># Review the vulnerable configuration
+cd ~/pne-lab
+cat main.tf</code></pre>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-4">
+                    <div class="bg-gray-800/50 p-3 rounded border border-accent-red/50">
+                        <strong class="text-accent-red">Threat: Information Disclosure</strong>
+                        <p class="text-gray-300 mt-1">S3 Bucket <code>smartlogistics-logs</code> has no encryption settings.</p>
+                        <p class="text-accent-green mt-2 border-t border-gray-700 pt-2"><strong>Requirement:</strong> "Buckets must enforce Server-Side Encryption (SSE)."</p>
+                    </div>
+                    <div class="bg-gray-800/50 p-3 rounded border border-accent-red/50">
+                        <strong class="text-accent-red">Threat: Elevation of Privilege / Tampering</strong>
+                        <p class="text-gray-300 mt-1">Security Group <code>allow_all</code> opens ports 0-65535 to 0.0.0.0/0.</p>
+                        <p class="text-accent-green mt-2 border-t border-gray-700 pt-2"><strong>Requirement:</strong> "Ingress rules must follow Least Privilege."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 2.2 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 2.2: Automated Validation with Checkov</h3>
+                    <span class="text-xs font-mono bg-accent-yellow/20 text-accent-yellow px-2 py-1 rounded">Cloud - Validation</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Objective:</strong> Verify that the infrastructure code fails the security requirements derived in Lab 2.1.</p>
+                
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto mb-4">
+                    <pre class="text-green-400"><code># Run Checkov scan on the file
+checkov -f main.tf --framework terraform</code></pre>
+                </div>
+
+                <div class="bg-accent-red/10 border-l-4 border-accent-red p-3 text-xs">
+                    <strong>Expected Outcome:</strong> Checkov should report <strong>FAILED</strong> checks for CKV_AWS_19 (S3 Encryption) and CKV_AWS_25 (Security Group ingress). This validates that our Protection Needs are not currently met.
+                </div>
+            </div>
+
+            <!-- Lab 2.3 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 2.3: IAM Policy Analysis & Remediation</h3>
+                    <span class="text-xs font-mono bg-accent-yellow/20 text-accent-yellow px-2 py-1 rounded">Cloud - IAM</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Scenario:</strong> A developer creates an IAM role for the "LogWriter" service. You need to ensure the Principle of Least Privilege is applied.</p>
+                
+                <div class="bg-bg-code p-4 rounded border border-gray-600 text-xs mb-4 overflow-x-auto">
+                    <p class="text-gray-500 mb-1">// iam_policy.json (Vulnerable)</p>
+                    <pre class="text-red-300"><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": "*"
+    }
+  ]
+}</code></pre>
+                </div>
+
+                <p class="text-xs text-gray-300 mb-4"><strong>Task:</strong> Rewrite the policy to only allow `s3:PutObject` on the specific `smartlogistics-logs` bucket.</p>
+
+                <div class="mt-4">
+                    <input type="checkbox" id="sol3" class="toggle-input hidden">
+                    <label for="sol3" class="toggle-label cursor-pointer text-sm text-accent-blue hover:underline font-semibold flex items-center gap-1">
+                        <span class="icon-closed">[+] Show Remediated Policy</span>
+                        <span class="icon-open">[-] Hide Remediated Policy</span>
+                    </label>
+                    <div class="toggle-content mt-3 bg-bg-code p-4 rounded border border-accent-green/50 text-xs font-mono text-gray-300">
+                        <pre>
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::smartlogistics-logs/*"
+    }
+  ]
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab 2.4 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 2.4: Container Supply Chain Security</h3>
+                    <span class="text-xs font-mono bg-accent-yellow/20 text-accent-yellow px-2 py-1 rounded">Cloud - Container</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Objective:</strong> Analyze the Docker image used for the web portal to find OS-level vulnerabilities (Supply Chain Risk).</p>
+                
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto mb-4">
+                    <pre class="text-green-400"><code># Scan the Juice Shop image for vulnerabilities using Trivy
+trivy image bkimminich/juice-shop:latest</code></pre>
+                </div>
+                
+                <p class="text-xs text-gray-300 mb-4"><strong>Analysis:</strong> Review the output. Look for 'CRITICAL' or 'HIGH' vulnerabilities in the underlying OS (Alpine/Debian) or Node.js libraries.</p>
+                
+                <div class="bg-accent-green/10 border-l-4 border-accent-green p-3 text-xs">
+                    <strong>Protection Need:</strong> "Production deployments must use scanned, hardened base images. CI/CD pipelines must fail builds if Critical CVEs are detected."
+                </div>
+            </div>
+
+            <!-- Lab 2.5 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 2.5: Network Segmentation Design</h3>
+                    <span class="text-xs font-mono bg-accent-yellow/20 text-accent-yellow px-2 py-1 rounded">Cloud - Network</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Scenario:</strong> The database must not be accessible from the internet, only from the application server.</p>
+                
+                <div class="bg-gray-800/50 p-4 rounded border border-gray-600 text-xs mb-4">
+                    <p class="text-white font-semibold mb-2">Design Task:</p>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-300">
+                        <li>Draw a diagram with a "Public Subnet" (Web Server) and "Private Subnet" (DB).</li>
+                        <li>Place the Security Group from Lab 2.1 on the Web Server.</li>
+                        <li>Design a new Security Group for the DB that only allows traffic from the Web Server's Security Group ID.</li>
+                    </ol>
+                </div>
+                
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto">
+                    <pre class="text-green-400"><code># Terraform snippet for DB Security Group
+resource "aws_security_group" "db_sg" {
+  name = "db_access"
+  ingress {
+    from_port = 3306
+    to_port   = 3306
+    protocol  = "tcp"
+    security_groups = [aws_security_group.allow_all.id] # Only allow traffic from Web SG
+  }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             PART 3: ADVANCED - IOT & KERNEL PNE
+        ======================================================= -->
+        <section id="advanced" class="mb-12">
+            <div class="flex items-center gap-3 mb-6 border-b border-accent-red pb-3">
+                <div class="bg-accent-red text-white font-bold rounded-full w-8 h-8 flex items-center justify-center text-sm">3</div>
+                <h2 class="text-2xl font-bold text-white">Advanced Phase: IoT & OS Systems PNE</h2>
+            </div>
+
+            <p class="text-gray-400 mb-6 text-sm"><strong>Focus:</strong> Firmware Analysis, Secret Extraction, Kernel Logic Flaws, and Embedded Security.</p>
+
+            <!-- Lab 3.1 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 3.1: Firmware Secret Extraction</h3>
+                    <span class="text-xs font-mono bg-accent-red/20 text-accent-red px-2 py-1 rounded">IoT - Firmware</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Scenario:</strong> Analyze the <code>firmware.bin</code> for hardcoded credentials that violate the "No Hardcoded Secrets" requirement.</p>
+                
+                <div class="bg-bg-code p-3 rounded border border-gray-600 text-xs overflow-x-auto mb-4">
+                    <pre class="text-green-400"><code># 1. Analyze with Strings
+strings firmware.bin | grep -i "KEY\|PASS\|SECRET"
+
+# 2. Analyze with Binwalk (Extraction)
+binwalk -e firmware.bin
+
+# 3. Check extracted files
+ls -l _firmware.bin.extracted/</code></pre>
+                </div>
+
+                <div class="bg-accent-red/10 border-l-4 border-accent-red p-3 text-xs">
+                    <strong>Violation Found:</strong> Hardcoded API Key found in binary string.
+                    <br>
+                    <strong>Protection Need:</strong> "Firmware must use secure key provisioning (e.g., TPM/SE05X) or encrypted storage. Secrets must not be compiled into the binary."
+                </div>
+            </div>
+
+            <!-- Lab 3.2 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 3.2: Kernel Logic Analysis (Buffer Overflow)</h3>
+                    <span class="text-xs font-mono bg-accent-red/20 text-accent-red px-2 py-1 rounded">OS - Kernel</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Scenario:</strong> Review the C driver code for the Warehouse Scanner. Identify the buffer overflow vulnerability.</p>
+                
+                <div class="bg-bg-code p-4 rounded border border-gray-600 text-xs mb-4 overflow-x-auto">
+                    <p class="text-gray-500 mb-1">// vulnerable_driver.c</p>
+                    <pre class="text-red-300"><code>#include <linux/module.h>
+#include <linux/uaccess.h>
+
+#define MAX_LEN 32
+
+static char kernel_buf[MAX_LEN];
+
+// Vulnerable IOCTL handler
+long device_ioctl(struct file *file, unsigned int cmd, unsigned long arg) {
+    // FLAW: copy_from_user uses arg length without validation
+    if (copy_from_user(kernel_buf, (void __user *)arg, 1024)) {
+        return -EFAULT;
+    }
+    return 0;
+}</code></pre>
+                </div>
+
+                <p class="text-xs text-gray-300 mb-4"><strong>Protection Need Derivation:</strong> The "Process" (IOCTL) trusts the "External Entity" (User) to provide valid data length.</p>
+                
+                <div class="bg-accent-green/10 border-l-4 border-accent-green p-3 text-xs">
+                    <strong>Security Requirement Generated:</strong> "Kernel modules MUST validate all length parameters from userspace before copying data to fixed-size stack buffers."
+                </div>
+            </div>
+
+            <!-- Lab 3.3 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 3.3: Secure Boot & Chain of Trust</h3>
+                    <span class="text-xs font-mono bg-accent-red/20 text-accent-red px-2 py-1 rounded">IoT - Integrity</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Case Study:</strong> An attacker gains physical access to the warehouse scanner's USB port. They attempt to load a malicious OS image via USB.</p>
+                
+                <div class="bg-gray-800/50 p-4 rounded border border-gray-600 text-xs mb-4">
+                    <p class="text-white font-semibold mb-2">Analysis Task:</p>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-300">
+                        <li>Identify the missing hardware security feature that prevents unsigned code execution.</li>
+                        <li>Explain how Secure Boot validates the bootloader signature.</li>
+                        <li>Identify where the Root of Trust (ROT) resides (Hardware vs Software).</li>
+                    </ol>
+                </div>
+
+                <div class="bg-accent-green/10 border-l-4 border-accent-green p-3 text-xs">
+                    <strong>Protection Need:</strong> "Device must enforce Hardware Root of Trust. Bootloader and Kernel images must be cryptographically signed. USB boot should be disabled in production."
+                </div>
+            </div>
+
+            <!-- Lab 3.4 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 3.4: Side-Channel Attack Scenario</h3>
+                    <span class="text-xs font-mono bg-accent-red/20 text-accent-red px-2 py-1 rounded">IoT - Hardware</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Scenario:</strong> The firmware implements a password check. Code analysis shows it compares passwords character-by-character.</p>
+                
+                <div class="bg-bg-code p-4 rounded border border-gray-600 text-xs mb-4 overflow-x-auto">
+                    <pre class="text-red-300"><code>// Vulnerable Timing Attack Logic
+for (int i=0; i<password_len; i++) {
+    if (user_input[i] != stored_password[i]) {
+        return WRONG; // Returns immediately on mismatch
+    }
+}</code></pre>
+                </div>
+                
+                <p class="text-xs text-gray-300 mb-4"><strong>Threat:</strong> An attacker measures response time. If the first character is wrong, it takes 1ms. If correct, it takes 2ms. They can crack the password one character at a time.</p>
+                
+                <div class="bg-accent-green/10 border-l-4 border-accent-green p-3 text-xs">
+                    <strong>Protection Need:</strong> "Security-critical comparison functions (crypto, auth) must use constant-time comparison algorithms (e.g., `crypto_verify` in libsodium) to prevent timing attacks."
+                </div>
+            </div>
+
+            <!-- Lab 3.5 -->
+            <div class="bg-bg-card p-6 rounded-lg border border-gray-700 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-white">Lab 3.5: OTA Update Security Architecture</h3>
+                    <span class="text-xs font-mono bg-accent-red/20 text-accent-red px-2 py-1 rounded">IoT - Update</span>
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-4"><strong>Design Task:</strong> The SmartLogistics scanner needs Over-The-Air (OTA) updates. Design the security workflow to prevent malicious updates.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mb-4">
+                    <div class="bg-gray-800/50 p-3 rounded border border-gray-700">
+                        <strong class="text-white">1. Source Verification</strong>
+                        <p class="text-gray-400 mt-1">Server signs the update package with a Private Key.</p>
+                    </div>
+                    <div class="bg-gray-800/50 p-3 rounded border border-gray-700">
+                        <strong class="text-white">2. Transport Security</strong>
+                        <p class="text-gray-400 mt-1">Package downloaded over TLS 1.3 to prevent MITM.</p>
+                    </div>
+                    <div class="bg-gray-800/50 p-3 rounded border border-gray-700">
+                        <strong class="text-white">3. Device Validation</strong>
+                        <p class="text-gray-400 mt-1">Device verifies signature with embedded Public Key before flashing.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-accent-yellow/10 border-l-4 border-accent-yellow p-3 text-xs">
+                    <strong>Additional Requirement:</strong> "Fallback Mechanism. If the new image fails validation or boot, the device must automatically roll back to the last known good image (A/B Partitioning)."
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Capstone -->
+        <section class="mb-12 bg-gradient-to-r from-blue-900/20 to-purple-900/20 p-6 rounded-lg border border-accent-blue/30">
+            <h2 class="text-xl font-bold text-white mb-4">Final Capstone: The SRTM Matrix</h2>
+            <p class="text-sm text-gray-300 mb-6">Complete the Security Requirements Traceability Matrix (SRTM) for SmartLogistics based on your lab findings. Map the 15+ findings to requirements.</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-gray-800/50">
+                            <th class="p-2 border border-gray-700 text-left text-accent-blue">Component</th>
+                            <th class="p-2 border border-gray-700 text-left text-accent-blue">Asset/Process</th>
+                            <th class="p-2 border border-gray-700 text-left text-accent-blue">Identified Threat</th>
+                            <th class="p-2 border border-gray-700 text-left text-accent-blue">Security Requirement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p-2 border border-gray-700 font-bold">Web Portal</td>
+                            <td class="p-2 border border-gray-700">Login API</td>
+                            <td class="p-2 border border-gray-700 text-accent-red">SQL Injection</td>
+                            <td class="p-2 border border-gray-700 text-accent-green">"Use Parameterized Queries / ORM"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-gray-700 font-bold">Web Portal</td>
+                            <td class="p-2 border border-gray-700">User PII</td>
+                            <td class="p-2 border border-gray-700 text-accent-red">Non-compliance (GDPR)</td>
+                            <td class="p-2 border border-gray-700 text-accent-green">"Implement Data Deletion Workflow"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-gray-700 font-bold">Cloud Backend</td>
+                            <td class="p-2 border border-gray-700">S3 Bucket</td>
+                            <td class="p-2 border border-gray-700 text-accent-red">Data Leak</td>
+                            <td class="p-2 border border-gray-700 text-accent-green">"Enforce Encryption at Rest"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-gray-700 font-bold">Cloud Backend</td>
+                            <td class="p-2 border border-gray-700">Security Groups</td>
+                            <td class="p-2 border border-gray-700 text-accent-red">Open Ports (0-65535)</td>
+                            <td class="p-2 border border-gray-700 text-accent-green">"Apply Least Privilege Network Rules"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-gray-700 font-bold">IoT Gateway</td>
+                            <td class="p-2 border border-gray-700">Firmware Binary</td>
+                            <td class="p-2 border border-gray-700 text-accent-red">Hardcoded Keys</td>
+                            <td class="p-2 border border-gray-700 text-accent-green">"Use Secure Key Provisioning"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-gray-700 font-bold">IoT Gateway</td>
+                            <td class="p-2 border border-gray-700">Boot Process</td>
+                            <td class="p-2 border border-gray-700 text-accent-red">Malicious OS Injection</td>
+                            <td class="p-2 border border-gray-700 text-accent-green">"Enforce Secure Boot Chain"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 pt-8 border-t border-gray-700 text-center text-gray-500 text-xs">
+            <p>Protection Needs Elicitation Master Lab Manual (Expanded Edition)</p>
+            <p class="mt-1">Designed for Software, Cloud, IoT, and OS Security Engineering.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Reading Progress Bar
+        window.addEventListener('scroll', () => {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        });
+    </script>
+</body>
+</html>
